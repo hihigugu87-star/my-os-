@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MY LIFE OS — Build Yourself, One Day at a Time.</title>
+  <style>
+    :root {
+      --bg-base: #060913;
+      --bg-surface: #0d1323;
+      --bg-surface-2: #141d33;
+      --bg-hover: #1b2642;
+      --border: #1e2943;
+      --border-strong: #2d3d63;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --purple: #8b5cf6;
+      --purple-soft: rgba(139, 92, 246, 0.14);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --sidebar-w: 256px;
+      --bottom-nav-h: 64px;
+      --transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html.light {
+      --bg-base: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #eef2f8;
+      --bg-hover: #e2e8f0;
+      --border: #dce3ee;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    svg.icon {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    svg.icon-sm { width: 15px; height: 15px; }
+    svg.icon-lg { width: 22px; height: 22px; }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+      transition: transform var(--transition), background-color var(--transition);
+    }
+
+    .brand {
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .user-meta {
+      min-width: 0;
+    }
+
+    .user-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-status {
+      font-size: 0.7rem;
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(6, 9, 19, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    html.light .topbar {
+      background: rgba(244, 247, 251, 0.85);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 7px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .page-title-bar {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .content {
+      padding: 20px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding-bottom: 88px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--bg-hover); }
+
+    .btn-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+    }
+
+    .btn-icon {
+      padding: 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+    }
+
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-amber { background: var(--warning-soft); color: var(--warning); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-gray { background: var(--bg-surface-2); color: var(--text-secondary); border: 1px solid var(--border); }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-row {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color var(--transition);
+    }
+
+    .list-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #fff;
+      transition: all var(--transition);
+    }
+
+    .check-box.checked {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0f1c3f 0%, #0b1124 65%, #11224d 100%);
+      border: 1px solid #1e3366;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      color: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    html.light .hero-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      border-color: #2563eb;
+    }
+
+    .quote-box {
+      background: rgba(255, 255, 255, 0.07);
+      border-left: 3px solid #60a5fa;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      max-width: 480px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 140px;
+      padding-top: 16px;
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-stick {
+      width: 100%;
+      max-width: 34px;
+      background: linear-gradient(180deg, var(--accent), #1d4ed8);
+      border-radius: 6px 6px 2px 2px;
+      min-height: 4px;
+      transition: height 0.4s ease;
+    }
+
+    .bar-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 4px;
+    }
+
+    .heat-cell {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+    }
+    .heat-cell.l1 { background: rgba(16, 185, 129, 0.25); }
+    .heat-cell.l2 { background: rgba(16, 185, 129, 0.55); }
+    .heat-cell.l3 { background: rgba(16, 185, 129, 0.9); }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 15, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 22px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .focus-timer-display {
+      font-size: 3.6rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      margin: 18px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      right: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      z-index: 120;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottom-nav-h);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      z-index: 45;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 4px;
+    }
+
+    .bnav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      cursor: pointer;
+    }
+
+    .bnav-btn.active {
+      color: var(--accent);
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 35;
+    }
+
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-wrap {
+        margin-left: 0;
+      }
+      .menu-btn {
+        display: inline-flex;
+      }
+      .bottom-nav {
+        display: flex;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .content {
+        padding: 14px;
+        padding-bottom: 84px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="focusOverlay" class="overlay">
+    <div class="modal-card" style="text-align:center;">
+      <span class="badge badge-blue">FOCUS MODE AKTIF</span>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:12px;">Sedang Mengerjakan Tugas:</p>
+      <h2 id="focusTaskTitle" style="font-size:1.25rem; margin-top:4px;">Nama Tugas</h2>
+      <div id="focusTimer" class="focus-timer-display">25:00</div>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn btn-secondary btn-sm" onclick="setFocusDuration(25)">25m Fokus</button>
+        <button class="btn btn-secondary btn-sm" onclick="setFocusDuration(50)">50m Deep Work</button>
+        <button class="btn btn-secondary btn-sm" onclick="setFocusDuration(5)">5m Istirahat</button>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center; margin-bottom:14px;">
+        <button id="focusStartBtn" class="btn btn-primary" onclick="toggleFocusTimer()">Mulai Timer</button>
+        <button class="btn btn-secondary" onclick="resetFocusTimer()">Reset</button>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center; border-top:1px solid var(--border); padding-top:14px;">
+        <button class="btn btn-success" onclick="completeFocusedTask()">Tandai Tugas Selesai</button>
+        <button class="btn btn-danger" onclick="closeFocusMode()">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="quickNoteModal" class="overlay">
+    <div class="modal-card">
+      <div class="card-header">
+        <span class="card-title">Catatan Cepat (Quick Note)</span>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('quickNoteModal')">Tutup</button>
+      </div>
+      <div class="form-group">
+        <label>Judul Singkat</label>
+        <input type="text" id="qnTitle" placeholder="Ide, refleksi singkat, atau pengingat..." />
+      </div>
+      <div class="form-group">
+        <label>Isi Catatan</label>
+        <textarea id="qnContent" placeholder="Tulis pemikiran Anda di sini..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-secondary" onclick="closeModal('quickNoteModal')">Batal</button>
+        <button class="btn btn-primary" onclick="saveQuickNote()">Simpan ke Jurnal</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-title">
+          <div class="brand-logo">OS</div>
+          <span>MY LIFE OS</span>
+        </div>
+        <div class="brand-tagline">Build Yourself, One Day at a Time.</div>
+      </div>
+
+      <nav class="nav-list" id="navList"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div id="userAvatar" class="avatar">R</div>
+          <div class="user-meta">
+            <div id="sidebarUserName" class="user-name">Raka Pratama</div>
+            <div class="user-status">● Sistem Aktif</div>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-icon" title="Ganti Tema" onclick="toggleTheme()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" onclick="toggleSidebar(true)">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span id="topPageTitle" class="page-title-bar">Dashboard Utama</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary btn-sm" onclick="openModal('quickNoteModal')">+ Quick Note</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleTheme()">Tema</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section id="page-dashboard" class="page-section active">
+          <div class="hero-banner">
+            <div>
+              <div id="greetingText" style="font-size:1.3rem; font-weight:800;">Selamat Sore, Raka</div>
+              <div id="clockText" style="font-size:0.84rem; color:#cbd5e1; margin-top:3px;">Memuat waktu...</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+                <span id="consistencyBadge" class="badge badge-green">Consistency Score: 0%</span>
+                <span id="streakSummaryBadge" class="badge badge-blue">Kebiasaan Hari Ini: 0/0</span>
+              </div>
+            </div>
+            <div class="quote-box" id="dailyQuoteBox">
+              "Disiplin adalah jembatan antara tujuan dan pencapaian."
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="stat-label">Tugas Selesai</div>
+              <div id="dashTaskStat" class="stat-value">0 / 0</div>
+              <div id="dashTaskSub" class="stat-sub">0 tugas tersisa</div>
+            </div>
+            <div class="card">
+              <div class="stat-label">Saldo Keuangan</div>
+              <div id="dashBalanceStat" class="stat-value">Rp 0</div>
+              <div id="dashFinanceSub" class="stat-sub">Tabungan: Rp 0</div>
+            </div>
+            <div class="card">
+              <div class="stat-label">Olahraga Minggu Ini</div>
+              <div id="dashWorkoutStat" class="stat-value">0 sesi</div>
+              <div id="dashWorkoutSub" class="stat-sub">0 menit total</div>
+            </div>
+            <div class="card">
+              <div class="stat-label">Progress Target</div>
+              <div id="dashGoalStat" class="stat-value">0%</div>
+              <div id="dashGoalSub" class="stat-sub">0 target aktif</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Today's Focus (3 Prioritas Utama)</span>
+                <button class="btn btn-secondary btn-sm" onclick="switchPage('tasks')">Kelola</button>
+              </div>
+              <div id="todaysFocusList" class="item-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Habit Tracker Hari Ini</span>
+                <button class="btn btn-secondary btn-sm" onclick="switchPage('habits')">Detail</button>
+              </div>
+              <div id="dashHabitList" class="item-list"></div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Life Balance</span>
+              </div>
+              <div id="lifeBalanceBox" class="item-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Jadwal & Deadline Terdekat</span>
+              </div>
+              <div id="dashScheduleList" class="item-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Catatan Terakhir</span>
+                <button class="btn btn-secondary btn-sm" onclick="switchPage('journal')">Jurnal</button>
+              </div>
+              <div id="dashLastJournal"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-journal" class="page-section">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title" id="journalFormTitle">Tulis Jurnal Baru</span>
+                <button class="btn btn-secondary btn-sm" onclick="applyJournalTemplate()">Gunakan Template Harian</button>
+              </div>
+              <input type="hidden" id="journalEditId" />
+              <div class="form-group">
+                <label>Judul Catatan</label>
+                <input type="text" id="journalTitle" placeholder="Contoh: Evaluasi Latihan & Belajar Hari Ini" />
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Kategori</label>
+                  <select id="journalCategory">
+                    <option value="Refleksi Harian">Refleksi Harian</option>
+                    <option value="Refleksi Mingguan">Refleksi Mingguan</option>
+                    <option value="Pencapaian">Pencapaian</option>
+                    <option value="Pelajaran Hidup">Pelajaran Hidup</option>
+                    <option value="Ide & Pikiran">Ide & Pikiran</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Mood Hari Ini</label>
+                  <select id="journalMood">
+                    <option value="Sangat Bersemangat">Sangat Bersemangat</option>
+                    <option value="Tenang & Fokus">Tenang & Fokus</option>
+                    <option value="Biasa Saja">Biasa Saja</option>
+                    <option value="Lelah">Lelah</option>
+                    <option value="Kurang Maksimal">Kurang Maksimal</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Isi Jurnal</label>
+                <textarea id="journalContent" rows="7" placeholder="Ceritakan hari Anda..."></textarea>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-primary" onclick="saveJournal()">Simpan Jurnal</button>
+                <button class="btn btn-secondary" onclick="resetJournalForm()">Reset</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Arsip & Kalender Jurnal</span>
+              </div>
+              <div class="grid-3" style="margin-bottom:12px;">
+                <input type="text" id="journalSearch" placeholder="Cari catatan..." oninput="renderJournals()" />
+                <select id="journalFilterCat" onchange="renderJournals()">
+                  <option value="ALL">Semua Kategori</option>
+                  <option value="Refleksi Harian">Refleksi Harian</option>
+                  <option value="Refleksi Mingguan">Refleksi Mingguan</option>
+                  <option value="Pencapaian">Pencapaian</option>
+                  <option value="Pelajaran Hidup">Pelajaran Hidup</option>
+                  <option value="Ide & Pikiran">Ide & Pikiran</option>
+                </select>
+                <input type="date" id="journalFilterDate" onchange="renderJournals()" />
+              </div>
+              <div id="journalList" class="item-list" style="max-height:520px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-tasks" class="page-section">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Tambah Tugas Baru</span>
+              </div>
+              <div class="form-group">
+                <label>Nama Tugas</label>
+                <input type="text" id="taskTitle" placeholder="Contoh: Latihan soal psikotes & lari 5 km" />
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Kategori</label>
+                  <select id="taskCategory">
+                    <option value="Pendidikan">Pendidikan</option>
+                    <option value="Pekerjaan/Magang">Pekerjaan/Magang</option>
+                    <option value="Olahraga">Olahraga</option>
+                    <option value="Pengembangan Diri">Pengembangan Diri</option>
+                    <option value="Urusan Pribadi">Urusan Pribadi</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Prioritas</label>
+                  <select id="taskPriority">
+                    <option value="Tinggi">Tinggi</option>
+                    <option value="Sedang" selected>Sedang</option>
+                    <option value="Rendah">Rendah</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Deadline</label>
+                  <input type="date" id="taskDeadline" />
+                </div>
+                <div class="form-group">
+                  <label>Status Awal</label>
+                  <select id="taskStatus">
+                    <option value="Belum Dikerjakan">Belum Dikerjakan</option>
+                    <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+                    <option value="Selesai">Selesai</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="addTask()">+ Tambah Tugas</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Daftar Tugas & Kalender Deadline</span>
+              </div>
+              <div class="tabs">
+                <button class="tab-btn active" onclick="setTaskFilter('ALL', this)">Semua</button>
+                <button class="tab-btn" onclick="setTaskFilter('Belum Dikerjakan', this)">Belum</button>
+                <button class="tab-btn" onclick="setTaskFilter('Sedang Dikerjakan', this)">Dikerjakan</button>
+                <button class="tab-btn" onclick="setTaskFilter('Selesai', this)">Selesai</button>
+              </div>
+              <div id="taskList" class="item-list" style="max-height:480px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-habits" class="page-section">
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Tambah Kebiasaan Positif</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="newHabitName" placeholder="Contoh: Membaca 20 halaman, Minum 2L air..." />
+                <button class="btn btn-primary" onclick="addHabit()">Tambah</button>
+              </div>
+              <p style="font-size:0.77rem; color:var(--text-secondary); margin-top:10px;">
+                Fokus pada membangun konsistensi kembali setiap hari tanpa hukuman saat terlewat.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Kalender Konsistensi (28 Hari Terakhir)</span>
+                <span id="habitSuccessPct" class="badge badge-green">0% Konsisten</span>
+              </div>
+              <div id="habitHeatmap" class="heatmap-grid"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Checklist Kebiasaan & Streak</span>
+            </div>
+            <div id="habitFullList" class="item-list"></div>
+          </div>
+        </section>
+
+        <section id="page-fitness" class="page-section">
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <span class="card-title">FITNESS PROGRESS — Ringkasan Kebugaran Bertahap</span>
+            </div>
+            <div class="grid-4" id="fitnessSummaryGrid"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Catat Aktivitas Olahraga</span>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Jenis Olahraga</label>
+                  <select id="fitType">
+                    <option value="Running">Running</option>
+                    <option value="Strength training">Strength training</option>
+                    <option value="Push-up">Push-up</option>
+                    <option value="Sit-up">Sit-up</option>
+                    <option value="Pull-up">Pull-up</option>
+                    <option value="Latihan fisik lainnya">Latihan fisik lainnya</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Tanggal</label>
+                  <input type="date" id="fitDate" />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="form-group">
+                  <label>Durasi (menit)</label>
+                  <input type="number" id="fitDuration" placeholder="30" min="1" />
+                </div>
+                <div class="form-group">
+                  <label>Jarak Lari (km)</label>
+                  <input type="number" id="fitDistance" step="0.1" placeholder="5.0" min="0" />
+                </div>
+                <div class="form-group">
+                  <label>Repetisi / Set</label>
+                  <input type="number" id="fitReps" placeholder="50" min="0" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Catatan Latihan</label>
+                <input type="text" id="fitNotes" placeholder="Contoh: Napas stabil, pace meningkat di km terakhir" />
+              </div>
+              <button class="btn btn-primary" onclick="addWorkout()">Simpan Latihan</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Grafik Durasi Mingguan & Riwayat</span>
+              </div>
+              <div id="fitnessChart" class="bar-chart" style="margin-bottom:16px;"></div>
+              <div id="workoutList" class="item-list" style="max-height:300px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-finance" class="page-section">
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="stat-label">Saldo Saat Ini</div>
+              <div id="finBalance" class="stat-value">Rp 0</div>
+            </div>
+            <div class="card">
+              <div class="stat-label">Pemasukan Bulan Ini</div>
+              <div id="finIncome" class="stat-value" style="color:var(--success);">Rp 0</div>
+            </div>
+            <div class="card">
+              <div class="stat-label">Pengeluaran Bulan Ini</div>
+              <div id="finExpense" class="stat-value" style="color:var(--danger);">Rp 0</div>
+            </div>
+            <div class="card">
+              <div class="stat-label">Total Tabungan</div>
+              <div id="finSavings" class="stat-value" style="color:var(--accent);">Rp 0</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Catat Transaksi</span>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Jenis Transaksi</label>
+                  <select id="finType">
+                    <option value="expense">Pengeluaran</option>
+                    <option value="income">Pemasukan</option>
+                    <option value="savings">Tabungan</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Kategori</label>
+                  <select id="finCategory">
+                    <option value="Makanan">Makanan</option>
+                    <option value="Transportasi">Transportasi</option>
+                    <option value="Kebutuhan Pribadi">Kebutuhan Pribadi</option>
+                    <option value="Olahraga">Olahraga</option>
+                    <option value="Pendidikan">Pendidikan</option>
+                    <option value="Hiburan">Hiburan</option>
+                    <option value="Gaji / Pemasukan">Gaji / Pemasukan</option>
+                    <option value="Dana Masa Depan">Dana Masa Depan</option>
+                    <option value="Lain-lain">Lain-lain</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Nominal (Rp)</label>
+                  <input type="number" id="finAmount" placeholder="50000" min="1" />
+                </div>
+                <div class="form-group">
+                  <label>Tanggal</label>
+                  <input type="date" id="finDate" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Keterangan</label>
+                <input type="text" id="finNote" placeholder="Contoh: Makan siang, beli buku latihan..." />
+              </div>
+              <button class="btn btn-primary" onclick="addTransaction()">Simpan Transaksi</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Budgeting & Target Tabungan</span>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Batas Pengeluaran Bulanan (Rp)</label>
+                  <input type="number" id="monthlyBudgetInput" onchange="updateFinanceTargets()" />
+                </div>
+                <div class="form-group">
+                  <label>Target Tabungan (Rp)</label>
+                  <input type="number" id="savingsTargetInput" onchange="updateFinanceTargets()" />
+                </div>
+              </div>
+              <div style="margin-top:8px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:4px;">
+                  <span>Pemakaian Budget Bulanan</span>
+                  <span id="budgetPctText">0%</span>
+                </div>
+                <div class="progress-track" style="margin-bottom:14px;">
+                  <div id="budgetProgressBar" class="progress-fill" style="width:0%;"></div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:4px;">
+                  <span>Pencapaian Target Tabungan</span>
+                  <span id="savingsPctText">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div id="savingsProgressBar" class="progress-fill" style="width:0%; background:var(--success);"></div>
+                </div>
+              </div>
+              <div id="expenseBreakdown" style="margin-top:16px;" class="item-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Riwayat Transaksi</span>
+            </div>
+            <div id="transactionList" class="item-list"></div>
+          </div>
+        </section>
+
+        <section id="page-goals" class="page-section">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Buat Target Masa Depan</span>
+              </div>
+              <div class="form-group">
+                <label>Nama Target</label>
+                <input type="text" id="goalTitle" placeholder="Contoh: Lolos Seleksi TNI AL / Lari 10 km di bawah 45 menit" />
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Jangka Waktu</label>
+                  <select id="goalHorizon">
+                    <option value="Short Term">Short Term (Harian/Mingguan/Bulanan)</option>
+                    <option value="Mid Term">Mid Term (6–12 Bulan)</option>
+                    <option value="Long Term">Long Term (Masa Depan & Karier)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Kategori Khusus</label>
+                  <select id="goalCategory">
+                    <option value="Persiapan TNI AL">Persiapan TNI AL</option>
+                    <option value="Pendidikan dan Karier">Pendidikan dan Karier</option>
+                    <option value="Finansial">Finansial</option>
+                    <option value="Pengembangan Diri">Pengembangan Diri</option>
+                    <option value="Kebugaran">Kebugaran</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Deadline</label>
+                  <input type="date" id="goalDeadline" />
+                </div>
+                <div class="form-group">
+                  <label>Progress Awal (%)</label>
+                  <input type="number" id="goalProgress" min="0" max="100" value="0" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Alasan Mencapai Target (Why)</label>
+                <input type="text" id="goalReason" placeholder="Mengapa target ini penting bagi masa depan Anda?" />
+              </div>
+              <div class="form-group">
+                <label>Langkah-langkah Pencapaian (pisahkan dengan koma)</label>
+                <input type="text" id="goalSteps" placeholder="Latihan fisik rutin, Belajar akademik, Medical check-up" />
+              </div>
+              <button class="btn btn-primary" onclick="addGoal()">+ Simpan Target</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Peta Target & Pencapaian</span>
+              </div>
+              <div class="tabs">
+                <button class="tab-btn active" onclick="setGoalFilter('ALL', this)">Semua</button>
+                <button class="tab-btn" onclick="setGoalFilter('Short Term', this)">Short Term</button>
+                <button class="tab-btn" onclick="setGoalFilter('Mid Term', this)">Mid Term</button>
+                <button class="tab-btn" onclick="setGoalFilter('Long Term', this)">Long Term</button>
+              </div>
+              <div id="goalsList" class="item-list" style="max-height:520px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-knowledge" class="page-section">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Simpan Ilmu & Rangkuman Baru</span>
+              </div>
+              <div class="form-group">
+                <label>Judul Materi / Buku / Video</label>
+                <input type="text" id="knowTitle" placeholder="Contoh: Rangkuman Atomic Habits / Materi Navigasi Dasar" />
+              </div>
+              <div class="form-group">
+                <label>Kategori Pengetahuan</label>
+                <select id="knowCategory">
+                  <option value="Materi Pelajaran">Materi Pelajaran</option>
+                  <option value="Ilmu Baru">Ilmu Baru</option>
+                  <option value="Rangkuman Buku/Video">Rangkuman Buku/Video</option>
+                  <option value="Ide & Inspirasi">Ide & Inspirasi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Poin Penting & Rangkuman</label>
+                <textarea id="knowContent" rows="6" placeholder="Catat intisari agar tidak hanya lewat begitu saja..."></textarea>
+              </div>
+              <button class="btn btn-primary" onclick="addKnowledge()">Simpan Pengetahuan</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Brankas Pengetahuan</span>
+              </div>
+              <div class="grid-2" style="margin-bottom:12px;">
+                <input type="text" id="knowSearch" placeholder="Cari topik atau kata kunci..." oninput="renderKnowledge()" />
+                <select id="knowFilter" onchange="renderKnowledge()">
+                  <option value="ALL">Semua Kategori</option>
+                  <option value="Materi Pelajaran">Materi Pelajaran</option>
+                  <option value="Ilmu Baru">Ilmu Baru</option>
+                  <option value="Rangkuman Buku/Video">Rangkuman Buku/Video</option>
+                  <option value="Ide & Inspirasi">Ide & Inspirasi</option>
+                </select>
+              </div>
+              <div id="knowledgeList" class="item-list" style="max-height:480px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-review" class="page-section">
+          <div class="grid-4" style="margin-bottom:16px;" id="weeklyStatsGrid"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Evaluasi Akhir Minggu (Weekly Review)</span>
+              </div>
+              <div class="form-group">
+                <label>1. Apa pencapaian terbaik minggu ini?</label>
+                <textarea id="revBest" rows="2"></textarea>
+              </div>
+              <div class="form-group">
+                <label>2. Apa yang belum berjalan sesuai rencana?</label>
+                <textarea id="revMissed" rows="2"></textarea>
+              </div>
+              <div class="form-group">
+                <label>3. Kebiasaan apa yang mulai membaik?</label>
+                <textarea id="revHabit" rows="2"></textarea>
+              </div>
+              <div class="form-group">
+                <label>4. Apa yang paling banyak membuang waktu saya?</label>
+                <textarea id="revTimeWaster" rows="2"></textarea>
+              </div>
+              <div class="form-group">
+                <label>5. Apa yang harus saya tingkatkan minggu depan?</label>
+                <textarea id="revNextWeek" rows="2"></textarea>
+              </div>
+              <button class="btn btn-primary" onclick="saveWeeklyReview()">Simpan Evaluasi Mingguan</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Lencana Pencapaian & Timeline</span>
+              </div>
+              <div id="achievementsBox" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;"></div>
+              <div class="card-title" style="margin-bottom:10px;">Riwayat Evaluasi & Perjalanan</div>
+              <div id="reviewHistoryList" class="item-list" style="max-height:360px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-settings" class="page-section">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Profil & Preferensi Sistem</span>
+              </div>
+              <div class="form-group">
+                <label>Nama Pengguna</label>
+                <input type="text" id="settingUserName" />
+              </div>
+              <div class="form-group">
+                <label>Tema Tampilan</label>
+                <select id="settingTheme">
+                  <option value="dark">Dark Mode (Navy & Obsidian)</option>
+                  <option value="light">Light Mode (Clean Minimal)</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" onclick="saveSettings()">Simpan Pengaturan</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Manajemen Data, Export & Backup</span>
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">
+                Seluruh data disimpan secara lokal dan privat di perangkat Anda (`localStorage`). Gunakan fitur backup secara berkala.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                <button class="btn btn-secondary" onclick="exportJSON()">Export Backup (JSON)</button>
+                <button class="btn btn-secondary" onclick="exportCSV()">Export Tugas & Keuangan (CSV)</button>
+                <label class="btn btn-secondary" style="margin:0; cursor:pointer;">
+                  Restore JSON
+                  <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+                </label>
+              </div>
+              <div style="border-top:1px solid var(--border); padding-top:14px;">
+                <button class="btn btn-danger" onclick="resetAllData()">Reset Semua Data ke Default</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-page="dashboard" onclick="switchPage('dashboard')">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bnav-btn" data-page="tasks" onclick="switchPage('tasks')">
+      <svg class="icon" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Tugas</span>
+    </button>
+    <button class="bnav-btn" data-page="habits" onclick="switchPage('habits')">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4"/></svg>
+      <span>Habit</span>
+    </button>
+    <button class="bnav-btn" data-page="finance" onclick="switchPage('finance')">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>Keuangan</span>
+    </button>
+    <button class="bnav-btn" data-page="journal" onclick="switchPage('journal')">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Jurnal</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast">Data berhasil disimpan</div>
+
+  <script>
+    const STORAGE_KEY = 'MY_LIFE_OS_V1';
+
+    const QUOTES = [
+      '"Disiplin adalah melakukan apa yang harus dilakukan, bahkan saat Anda tidak ingin melakukannya."',
+      '"Keberhasilan besar dibangun dari kebiasaan kecil yang diulang setiap hari."',
+      '"Fokus pada kemajuan harian, bukan kesempurnaan sesaat."',
+      '"Tubuh yang kuat dan pikiran yang terlatih adalah modal utama masa depan."',
+      '"Jangan tunda pekerjaan hari ini, karena hari esok punya tantangannya sendiri."',
+      '"Kendalikan waktu dan keuanganmu, maka kamu mengendalikan arah hidupmu."'
+    ];
+
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Dashboard Utama', icon: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>' },
+      { id: 'journal', label: 'Personal Journal', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+      { id: 'tasks', label: 'Task Management', icon: '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>' },
+      { id: 'habits', label: 'Habit Tracker', icon: '<path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>' },
+      { id: 'fitness', label: 'Fitness & Running', icon: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>' },
+      { id: 'finance', label: 'Financial Tracker', icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>' },
+      { id: 'goals', label: 'Goals & Future', icon: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>' },
+      { id: 'knowledge', label: 'Knowledge Notes', icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' },
+      { id: 'review', label: 'Weekly Review', icon: '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>' },
+      { id: 'settings', label: 'Settings & Data', icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' }
+    ];
+
+    function todayISO() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function defaultState() {
+      const today = todayISO();
+      return {
+        settings: { userName: 'Raka Pratama', theme: 'dark' },
+        tasks: [
+          { id: 1, title: 'Lari pagi 5 km & pemanasan', category: 'Olahraga', priority: 'Tinggi', deadline: today, status: 'Selesai' },
+          { id: 2, title: 'Latihan soal psikotes & numerik', category: 'Pendidikan', priority: 'Tinggi', deadline: today, status: 'Sedang Dikerjakan' },
+          { id: 3, title: 'Review catatan pengeluaran mingguan', category: 'Urusan Pribadi', priority: 'Sedang', deadline: today, status: 'Belum Dikerjakan' }
+        ],
+        habits: [
+          { id: 1, name: 'Bangun tepat waktu (04.30)', history: [today] },
+          { id: 2, name: 'Olahraga / Latihan fisik', history: [today] },
+          { id: 3, name: 'Membaca atau belajar 30 menit', history: [] },
+          { id: 4, name: 'Minum air minimal 2 liter', history: [today] },
+          { id: 5, name: 'Kurangi scrolling media sosial', history: [] },
+          { id: 6, name: 'Tidur tepat waktu sebelum 22.30', history: [] }
+        ],
+        journals: [
+          {
+            id: 1,
+            title: 'Memulai Sistem MY LIFE OS',
+            category: 'Refleksi Harian',
+            mood: 'Sangat Bersemangat',
+            date: today,
+            time: '07:30',
+            content: 'Hari ini mulai menata jadwal latihan fisik, target belajar, dan pengelolaan keuangan agar lebih terukur setiap hari.'
+          }
+        ],
+        workouts: [
+          { id: 1, type: 'Running', date: today, duration: 28, distance: 5.0, reps: 0, notes: 'Pace stabil 5:36 /km, kondisi prima.' },
+          { id: 2, type: 'Push-up', date: today, duration: 15, distance: 0, reps: 60, notes: '3 set x 20 repetisi.' }
+        ],
+        finance: {
+          monthlyBudget: 2000000,
+          savingsTarget: 10000000,
+          transactions: [
+            { id: 1, type: 'income', category: 'Gaji / Pemasukan', amount: 3500000, date: today, note: 'Pemasukan bulanan' },
+            { id: 2, type: 'savings', category: 'Dana Masa Depan', amount: 1000000, date: today, note: 'Alokasi tabungan utama' },
+            { id: 3, type: 'expense', category: 'Makanan', amount: 45000, date: today, note: 'Makan siang tinggi protein' }
+          ]
+        },
+        goals: [
+          {
+            id: 1,
+            title: 'Lolos Seleksi Fisik & Akademik TNI AL',
+            horizon: 'Mid Term',
+            category: 'Persiapan TNI AL',
+            deadline: '2027-03-01',
+            progress: 45,
+            reason: 'Mengabdi kepada negara dan membangun karier disiplin.',
+            steps: ['Lari 12 menit minimal 3000m', 'Pull-up 15x & Push-up 50x', 'Belajar psikotes rutin']
+          },
+          {
+            id: 2,
+            title: 'Dana Darurat & Tabungan Awal 10 Juta',
+            horizon: 'Short Term',
+            category: 'Finansial',
+            deadline: '2027-01-30',
+            progress: 30,
+            reason: 'Kemandirian finansial dan kesiapan kebutuhan mendadak.',
+            steps: ['Sisihkan 30% pemasukan', 'Catat seluruh pengeluaran harian']
+          }
+        ],
+        knowledge: [
+          {
+            id: 1,
+            title: 'Prinsip 1% Lebih Baik Setiap Hari (Atomic Habits)',
+            category: 'Rangkuman Buku/Video',
+            date: today,
+            content: 'Perubahan kecil sebesar 1% setiap hari menghasilkan peningkatan 37x lipat dalam setahun. Fokus pada sistem, bukan hanya target.'
+          }
+        ],
+        reviews: []
+      };
+    }
+
+    let state = loadState();
+    let taskFilter = 'ALL';
+    let goalFilter = 'ALL';
+    let focusedTaskId = null;
+    let focusSeconds = 25 * 60;
+    let focusInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState(msg = 'Data berhasil disimpan') {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (msg) showToast(msg);
+      renderAll();
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function formatRp(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function formatDateID(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso + 'T00:00:00');
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function initNav() {
+      const list = document.getElementById('navList');
+      list.innerHTML = NAV_ITEMS.map(item => `
+        <button class="nav-item ${item.id === 'dashboard' ? 'active' : ''}" data-page="${item.id}" onclick="switchPage('${item.id}')">
+          <svg class="icon" viewBox="0 0 24 24">${item.icon}</svg>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item, .bnav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+
+      const navObj = NAV_ITEMS.find(n => n.id === pageId);
+      if (navObj) document.getElementById('topPageTitle').textContent = navObj.label;
+      toggleSidebar(false);
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('sidebarBackdrop').classList.toggle('open', open);
+    }
+
+    function applyTheme() {
+      const isLight = state.settings.theme === 'light';
+      document.documentElement.classList.toggle('light', isLight);
+      document.documentElement.classList.toggle('dark', !isLight);
+      const sel = document.getElementById('settingTheme');
+      if (sel) sel.value = state.settings.theme;
+    }
+
+    function toggleTheme() {
+      state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState('Tema diperbarui');
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hour = now.getHours();
+      let greet = 'Selamat Malam';
+      if (hour >= 4 && hour < 11) greet = 'Selamat Pagi';
+      else if (hour >= 11 && hour < 15) greet = 'Selamat Siang';
+      else if (hour >= 15 && hour < 18) greet = 'Selamat Sore';
+
+      const firstName = (state.settings.userName || 'Pengguna').split(' ')[0];
+      document.getElementById('greetingText').textContent = `${greet}, ${firstName}`;
+      const dateStr = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('clockText').textContent = `${dateStr} • ${timeStr} WIB`;
+
+      const quoteIdx = now.getDate() % QUOTES.length;
+      document.getElementById('dailyQuoteBox').textContent = QUOTES[quoteIdx];
+    }
+
+    function renderDashboard() {
+      const today = todayISO();
+      const name = state.settings.userName || 'Pengguna';
+      document.getElementById('sidebarUserName').textContent = name;
+      document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+      document.getElementById('settingUserName').value = name;
+
+      const totalTasks = state.tasks.length;
+      const doneTasks = state.tasks.filter(t => t.status === 'Selesai').length;
+      document.getElementById('dashTaskStat').textContent = `${doneTasks} / ${totalTasks}`;
+      document.getElementById('dashTaskSub').textContent = `${totalTasks - doneTasks} tugas belum selesai`;
+
+      const income = state.finance.transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
+      const expense = state.finance.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+      const savings = state.finance.transactions.filter(t => t.type === 'savings').reduce((a, b) => a + b.amount, 0);
+      const balance = income - expense - savings;
+      document.getElementById('dashBalanceStat').textContent = formatRp(balance);
+      document.getElementById('dashFinanceSub').textContent = `Tabungan: ${formatRp(savings)}`;
+
+      const totalDuration = state.workouts.reduce((a, b) => a + Number(b.duration || 0), 0);
+      document.getElementById('dashWorkoutStat').textContent = `${state.workouts.length} sesi`;
+      document.getElementById('dashWorkoutSub').textContent = `${totalDuration} menit latihan`;
+
+      const avgGoal = state.goals.length ? Math.round(state.goals.reduce((a, b) => a + Number(b.progress || 0), 0) / state.goals.length) : 0;
+      document.getElementById('dashGoalStat').textContent = `${avgGoal}%`;
+      document.getElementById('dashGoalSub').textContent = `${state.goals.length} target aktif`;
+
+      const doneHabitsToday = state.habits.filter(h => h.history.includes(today)).length;
+      const habitPct = state.habits.length ? Math.round((doneHabitsToday / state.habits.length) * 100) : 0;
+      const taskPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      const consistency = Math.round((habitPct + taskPct) / 2);
+      document.getElementById('consistencyBadge').textContent = `Consistency Score: ${consistency}%`;
+      document.getElementById('streakSummaryBadge').textContent = `Kebiasaan Hari Ini: ${doneHabitsToday}/${state.habits.length}`;
+
+      const priorityRank = { 'Tinggi': 1, 'Sedang': 2, 'Rendah': 3 };
+      const focusTasks = state.tasks
+        .filter(t => t.status !== 'Selesai')
+        .sort((a, b) => priorityRank[a.priority] - priorityRank[b.priority])
+        .slice(0, 3);
+
+      const focusEl = document.getElementById('todaysFocusList');
+      focusEl.innerHTML = focusTasks.length ? focusTasks.map(t => `
+        <div class="list-row">
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <button class="check-box" onclick="toggleTaskDone(${t.id})"></button>
+            <div>
+              <div style="font-size:0.86rem; font-weight:600;">${escapeHtml(t.title)}</div>
+              <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">${t.category} • Prioritas ${t.priority}</div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openFocusMode(${t.id})">Focus</button>
+        </div>
+      `).join('') : '<div class="empty-state">Semua prioritas utama telah selesai!</div>';
+
+      const dashHabitEl = document.getElementById('dashHabitList');
+      dashHabitEl.innerHTML = state.habits.slice(0, 5).map(h => {
+        const checked = h.history.includes(today);
+        return `
+          <div class="list-row" style="padding:9px 12px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="check-box ${checked ? 'checked' : ''}" onclick="toggleHabitToday(${h.id})">${checked ? '✓' : ''}</button>
+              <span style="font-size:0.84rem; ${checked ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">${escapeHtml(h.name)}</span>
+            </div>
+            <span class="badge badge-blue">${calcStreak(h)} hari</span>
+          </div>
+        `;
+      }).join('');
+
+      const finHealth = income > 0 ? Math.min(100, Math.round(((income - expense) / income) * 100)) : 50;
+      const fitHealth = Math.min(100, state.workouts.length * 25);
+      const eduHealth = Math.min(100, (state.knowledge.length + state.tasks.filter(t => t.category === 'Pendidikan' && t.status === 'Selesai').length) * 25);
+      const balances = [
+        { label: 'Pendidikan & Ilmu', val: eduHealth },
+        { label: 'Olahraga & Fisik', val: fitHealth },
+        { label: 'Kesehatan Finansial', val: Math.max(0, finHealth) },
+        { label: 'Pengembangan Diri', val: consistency }
+      ];
+      document.getElementById('lifeBalanceBox').innerHTML = balances.map(b => `
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:4px;">
+            <span>${b.label}</span>
+            <span style="font-weight:700;">${b.val}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${b.val}%;"></div></div>
+        </div>
+      `).join('');
+
+      const upcoming = state.tasks.filter(t => t.status !== 'Selesai').slice(0, 4);
+      document.getElementById('dashScheduleList').innerHTML = upcoming.length ? upcoming.map(t => `
+        <div class="list-row" style="padding:9px 12px;">
+          <div>
+            <div style="font-size:0.82rem; font-weight:600;">${escapeHtml(t.title)}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Deadline: ${formatDateID(t.deadline)}</div>
+          </div>
+          <span class="badge ${t.priority === 'Tinggi' ? 'badge-red' : 'badge-amber'}">${t.priority}</span>
+        </div>
+      `).join('') : '<div class="empty-state">Tidak ada deadline mendesak.</div>';
+
+      const lastJ = state.journals[0];
+      document.getElementById('dashLastJournal').innerHTML = lastJ ? `
+        <div class="list-row" style="flex-direction:column;">
+          <div style="display:flex; justify-content:space-between; width:100%;">
+            <span class="badge badge-purple">${escapeHtml(lastJ.category)}</span>
+            <span style="font-size:0.72rem; color:var(--text-muted);">${formatDateID(lastJ.date)}</span>
+          </div>
+          <div style="font-weight:700; font-size:0.88rem; margin-top:4px;">${escapeHtml(lastJ.title)}</div>
+          <p style="font-size:0.79rem; color:var(--text-secondary); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">
+            ${escapeHtml(lastJ.content)}
+          </p>
+        </div>
+      ` : '<div class="empty-state">Belum ada catatan jurnal.</div>';
+    }
+
+    function applyJournalTemplate() {
+      document.getElementById('journalContent').value =
+`1. Apa yang saya lakukan hari ini?
+- 
+
+2. Apa yang berhasil saya capai?
+- 
+
+3. Apa kesalahan yang saya lakukan?
+- 
+
+4. Apa yang saya pelajari?
+- 
+
+5. Apa yang perlu diperbaiki besok?
+- `;
+    }
+
+    function saveJournal() {
+      const editId = document.getElementById('journalEditId').value;
+      const title = document.getElementById('journalTitle').value.trim();
+      const category = document.getElementById('journalCategory').value;
+      const mood = document.getElementById('journalMood').value;
+      const content = document.getElementById('journalContent').value.trim();
+      if (!title || !content) return showToast('Judul dan isi jurnal wajib diisi');
+
+      const now = new Date();
+      const time = now.toTimeString().slice(0, 5);
+
+      if (editId) {
+        const idx = state.journals.findIndex(j => j.id == editId);
+        if (idx > -1) {
+          state.journals[idx] = { ...state.journals[idx], title, category, mood, content };
+        }
+      } else {
+        state.journals.unshift({
+          id: Date.now(),
+          title,
+          category,
+          mood,
+          date: todayISO(),
+          time,
+          content
+        });
+      }
+      resetJournalForm();
+      saveState('Jurnal berhasil disimpan');
+    }
+
+    function editJournal(id) {
+      const j = state.journals.find(item => item.id === id);
+      if (!j) return;
+      document.getElementById('journalEditId').value = j.id;
+      document.getElementById('journalTitle').value = j.title;
+      document.getElementById('journalCategory').value = j.category;
+      document.getElementById('journalMood').value = j.mood;
+      document.getElementById('journalContent').value = j.content;
+      document.getElementById('journalFormTitle').textContent = 'Edit Jurnal';
+    }
+
+    function deleteJournal(id) {
+      state.journals = state.journals.filter(j => j.id !== id);
+      saveState('Jurnal dihapus');
+    }
+
+    function resetJournalForm() {
+      document.getElementById('journalEditId').value = '';
+      document.getElementById('journalTitle').value = '';
+      document.getElementById('journalContent').value = '';
+      document.getElementById('journalFormTitle').textContent = 'Tulis Jurnal Baru';
+    }
+
+    function renderJournals() {
+      const q = (document.getElementById('journalSearch')?.value || '').toLowerCase();
+      const cat = document.getElementById('journalFilterCat')?.value || 'ALL';
+      const dt = document.getElementById('journalFilterDate')?.value || '';
+
+      const filtered = state.journals.filter(j => {
+        const matchQ = j.title.toLowerCase().includes(q) || j.content.toLowerCase().includes(q);
+        const matchCat = cat === 'ALL' || j.category === cat;
+        const matchDt = !dt || j.date === dt;
+        return matchQ && matchCat && matchDt;
+      });
+
+      const el = document.getElementById('journalList');
+      el.innerHTML = filtered.length ? filtered.map(j => `
+        <div class="list-row" style="flex-direction:column;">
+          <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="badge badge-blue">${escapeHtml(j.category)}</span>
+              <span class="badge badge-amber">${escapeHtml(j.mood)}</span>
+            </div>
+            <span style="font-size:0.73rem; color:var(--text-muted);">${formatDateID(j.date)} • ${j.time || ''}</span>
+          </div>
+          <div style="font-weight:700; font-size:0.92rem;">${escapeHtml(j.title)}</div>
+          <pre style="white-space:pre-wrap; font-family:inherit; font-size:0.81rem; color:var(--text-secondary);">${escapeHtml(j.content)}</pre>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button class="btn btn-secondary btn-sm" onclick="editJournal(${j.id})">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteJournal(${j.id})">Hapus</button>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state">Tidak ada catatan jurnal ditemukan.</div>';
+    }
+
+    function saveQuickNote() {
+      const title = document.getElementById('qnTitle').value.trim();
+      const content = document.getElementById('qnContent').value.trim();
+      if (!title || !content) return showToast('Isi judul dan catatan terlebih dahulu');
+      state.journals.unshift({
+        id: Date.now(),
+        title,
+        category: 'Ide & Pikiran',
+        mood: 'Tenang & Fokus',
+        date: todayISO(),
+        time: new Date().toTimeString().slice(0, 5),
+        content
+      });
+      document.getElementById('qnTitle').value = '';
+      document.getElementById('qnContent').value = '';
+      closeModal('quickNoteModal');
+      saveState('Quick Note tersimpan ke Jurnal');
+    }
+
+    function addTask() {
+      const title = document.getElementById('taskTitle').value.trim();
+      const category = document.getElementById('taskCategory').value;
+      const priority = document.getElementById('taskPriority').value;
+      const deadline = document.getElementById('taskDeadline').value || todayISO();
+      const status = document.getElementById('taskStatus').value;
+      if (!title) return showToast('Nama tugas tidak boleh kosong');
+
+      state.tasks.unshift({ id: Date.now(), title, category, priority, deadline, status });
+      document.getElementById('taskTitle').value = '';
+      saveState('Tugas berhasil ditambahkan');
+    }
+
+    function setTaskFilter(filter, btn) {
+      taskFilter = filter;
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTasks();
+    }
+
+    function toggleTaskDone(id) {
+      const t = state.tasks.find(item => item.id === id);
+      if (!t) return;
+      t.status = t.status === 'Selesai' ? 'Belum Dikerjakan' : 'Selesai';
+      saveState('Status tugas diperbarui');
+    }
+
+    function changeTaskStatus(id, status) {
+      const t = state.tasks.find(item => item.id === id);
+      if (t) {
+        t.status = status;
+        saveState('Status tugas diperbarui');
+      }
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      saveState('Tugas dihapus');
+    }
+
+    function renderTasks() {
+      const filtered = state.tasks.filter(t => taskFilter === 'ALL' || t.status === taskFilter);
+      const el = document.getElementById('taskList');
+      el.innerHTML = filtered.length ? filtered.map(t => {
+        const done = t.status === 'Selesai';
+        const prioBadge = t.priority === 'Tinggi' ? 'badge-red' : (t.priority === 'Sedang' ? 'badge-amber' : 'badge-gray');
+        return `
+          <div class="list-row" style="flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; width:100%; gap:10px;">
+              <div style="display:flex; gap:10px; align-items:flex-start;">
+                <button class="check-box ${done ? 'checked' : ''}" onclick="toggleTaskDone(${t.id})">${done ? '✓' : ''}</button>
+                <div>
+                  <div style="font-weight:600; font-size:0.88rem; ${done ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">${escapeHtml(t.title)}</div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:5px;">
+                    <span class="badge badge-blue">${t.category}</span>
+                    <span class="badge ${prioBadge}">${t.priority}</span>
+                    <span class="badge badge-gray">Deadline: ${formatDateID(t.deadline)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; width:100%; justify-content:flex-end; margin-top:4px; flex-wrap:wrap;">
+              <select style="width:auto; padding:4px 8px; font-size:0.75rem;" onchange="changeTaskStatus(${t.id}, this.value)">
+                <option value="Belum Dikerjakan" ${t.status === 'Belum Dikerjakan' ? 'selected' : ''}>Belum Dikerjakan</option>
+                <option value="Sedang Dikerjakan" ${t.status === 'Sedang Dikerjakan' ? 'selected' : ''}>Sedang Dikerjakan</option>
+                <option value="Selesai" ${t.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+              </select>
+              ${!done ? `<button class="btn btn-primary btn-sm" onclick="openFocusMode(${t.id})">Focus</button>` : ''}
+              <button class="btn btn-danger btn-sm" onclick="deleteTask(${t.id})">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="empty-state">Tidak ada tugas pada filter ini.</div>';
+    }
+
+    function openFocusMode(taskId) {
+      const t = state.tasks.find(item => item.id === taskId);
+      if (!t) return;
+      focusedTaskId = taskId;
+      document.getElementById('focusTaskTitle').textContent = t.title;
+      setFocusDuration(25);
+      document.getElementById('focusOverlay').classList.add('open');
+    }
+
+    function closeFocusMode() {
+      clearInterval(focusInterval);
+      focusInterval = null;
+      document.getElementById('focusStartBtn').textContent = 'Mulai Timer';
+      document.getElementById('focusOverlay').classList.remove('open');
+    }
+
+    function setFocusDuration(mins) {
+      clearInterval(focusInterval);
+      focusInterval = null;
+      document.getElementById('focusStartBtn').textContent = 'Mulai Timer';
+      focusSeconds = mins * 60;
+      renderFocusTimer();
+    }
+
+    function renderFocusTimer() {
+      const m = String(Math.floor(focusSeconds / 60)).padStart(2, '0');
+      const s = String(focusSeconds % 60).padStart(2, '0');
+      document.getElementById('focusTimer').textContent = `${m}:${s}`;
+    }
+
+    function toggleFocusTimer() {
+      if (focusInterval) {
+        clearInterval(focusInterval);
+        focusInterval = null;
+        document.getElementById('focusStartBtn').textContent = 'Lanjutkan';
+        return;
+      }
+      document.getElementById('focusStartBtn').textContent = 'Jeda';
+      focusInterval = setInterval(() => {
+        if (focusSeconds > 0) {
+          focusSeconds--;
+          renderFocusTimer();
+        } else {
+          clearInterval(focusInterval);
+          focusInterval = null;
+          showToast('Sesi fokus selesai! Kerja bagus.');
+        }
+      }, 1000);
+    }
+
+    function resetFocusTimer() {
+      setFocusDuration(25);
+    }
+
+    function completeFocusedTask() {
+      if (focusedTaskId) {
+        const t = state.tasks.find(item => item.id === focusedTaskId);
+        if (t) t.status = 'Selesai';
+        saveState('Tugas berhasil diselesaikan!');
+      }
+      closeFocusMode();
+    }
+
+    function addHabit() {
+      const name = document.getElementById('newHabitName').value.trim();
+      if (!name) return showToast('Nama kebiasaan wajib diisi');
+      state.habits.push({ id: Date.now(), name, history: [] });
+      document.getElementById('newHabitName').value = '';
+      saveState('Kebiasaan baru ditambahkan');
+    }
+
+    function toggleHabitToday(id) {
+      const today = todayISO();
+      const h = state.habits.find(item => item.id === id);
+      if (!h) return;
+      if (h.history.includes(today)) {
+        h.history = h.history.filter(d => d !== today);
+      } else {
+        h.history.push(today);
+      }
+      saveState('Checklist kebiasaan diperbarui');
+    }
+
+    function deleteHabit(id) {
+      state.habits = state.habits.filter(h => h.id !== id);
+      saveState('Kebiasaan dihapus');
+    }
+
+    function calcStreak(habit) {
+      if (!habit.history || !habit.history.length) return 0;
+      const set = new Set(habit.history);
+      let streak = 0;
+      const d = new Date();
+      while (true) {
+        const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        if (set.has(iso)) {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderHabits() {
+      const today = todayISO();
+      const doneToday = state.habits.filter(h => h.history.includes(today)).length;
+      const pct = state.habits.length ? Math.round((doneToday / state.habits.length) * 100) : 0;
+      document.getElementById('habitSuccessPct').textContent = `${pct}% Hari Ini`;
+
+      const heatEl = document.getElementById('habitHeatmap');
+      let cells = '';
+      for (let i = 27; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const count = state.habits.filter(h => h.history.includes(iso)).length;
+        const ratio = state.habits.length ? count / state.habits.length : 0;
+        let cls = '';
+        if (ratio > 0 && ratio < 0.4) cls = 'l1';
+        else if (ratio >= 0.4 && ratio < 0.8) cls = 'l2';
+        else if (ratio >= 0.8) cls = 'l3';
+        cells += `<div class="heat-cell ${cls}" title="${iso}: ${count} kebiasaan"></div>`;
+      }
+      heatEl.innerHTML = cells;
+
+      const listEl = document.getElementById('habitFullList');
+      listEl.innerHTML = state.habits.length ? state.habits.map(h => {
+        const checked = h.history.includes(today);
+        const streak = calcStreak(h);
+        return `
+          <div class="list-row">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <button class="check-box ${checked ? 'checked' : ''}" onclick="toggleHabitToday(${h.id})">${checked ? '✓' : ''}</button>
+              <div>
+                <div style="font-weight:600; font-size:0.9rem;">${escapeHtml(h.name)}</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">Total selesai: ${h.history.length} kali • Streak aktif: ${streak} hari</div>
+              </div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="deleteHabit(${h.id})">Hapus</button>
+          </div>
+        `;
+      }).join('') : '<div class="empty-state">Belum ada daftar kebiasaan.</div>';
+    }
+
+    function addWorkout() {
+      const type = document.getElementById('fitType').value;
+      const date = document.getElementById('fitDate').value || todayISO();
+      const duration = Number(document.getElementById('fitDuration').value || 0);
+      const distance = Number(document.getElementById('fitDistance').value || 0);
+      const reps = Number(document.getElementById('fitReps').value || 0);
+      const notes = document.getElementById('fitNotes').value.trim();
+
+      if (duration <= 0) return showToast('Masukkan durasi latihan dalam menit');
+
+      state.workouts.unshift({ id: Date.now(), type, date, duration, distance, reps, notes });
+      document.getElementById('fitDuration').value = '';
+      document.getElementById('fitDistance').value = '';
+      document.getElementById('fitReps').value = '';
+      document.getElementById('fitNotes').value = '';
+      saveState('Aktivitas olahraga tercatat!');
+    }
+
+    function deleteWorkout(id) {
+      state.workouts = state.workouts.filter(w => w.id !== id);
+      saveState('Catatan latihan dihapus');
+    }
+
+    function renderFitness() {
+      const totalRunKm = state.workouts.filter(w => w.type === 'Running').reduce((a, b) => a + Number(b.distance || 0), 0);
+      const totalRunMin = state.workouts.filter(w => w.type === 'Running').reduce((a, b) => a + Number(b.duration || 0), 0);
+      const avgPace = totalRunKm > 0 ? (totalRunMin / totalRunKm).toFixed(2) : '-';
+      const totalPushup = state.workouts.filter(w => w.type === 'Push-up').reduce((a, b) => a + Number(b.reps || 0), 0);
+      const totalMin = state.workouts.reduce((a, b) => a + Number(b.duration || 0), 0);
+
+      document.getElementById('fitnessSummaryGrid').innerHTML = `
+        <div class="list-row" style="flex-direction:column;">
+          <span class="stat-label">Total Jarak Lari</span>
+          <span class="stat-value">${totalRunKm.toFixed(1)} km</span>
+          <span class="stat-sub">Rata-rata Pace: ${avgPace} min/km</span>
+        </div>
+        <div class="list-row" style="flex-direction:column;">
+          <span class="stat-label">Total Durasi Latihan</span>
+          <span class="stat-value">${totalMin} mnt</span>
+          <span class="stat-sub">${state.workouts.length} sesi tercatat</span>
+        </div>
+        <div class="list-row" style="flex-direction:column;">
+          <span class="stat-label">Akumulasi Push-up</span>
+          <span class="stat-value">${totalPushup} rep</span>
+          <span class="stat-sub">Kekuatan tubuh bagian atas</span>
+        </div>
+        <div class="list-row" style="flex-direction:column;">
+          <span class="stat-label">Status Kebugaran</span>
+          <span class="stat-value" style="color:var(--success);">${state.workouts.length >= 3 ? 'Prima' : 'Bertahap'}</span>
+          <span class="stat-sub">Konsistensi fisik terjaga</span>
+        </div>
+      `;
+
+      const chartEl = document.getElementById('fitnessChart');
+      const days = [];
+      let maxDur = 30;
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const dur = state.workouts.filter(w => w.date === iso).reduce((a, b) => a + Number(b.duration || 0), 0);
+        if (dur > maxDur) maxDur = dur;
+        days.push({ label: d.toLocaleDateString('id-ID', { weekday: 'short' }), dur });
+      }
+      chartEl.innerHTML = days.map(day => `
+        <div class="bar-col">
+          <span style="font-size:0.68rem; color:var(--text-secondary);">${day.dur > 0 ? day.dur + 'm' : ''}</span>
+          <div class="bar-stick" style="height:${Math.max(6, Math.round((day.dur / maxDur) * 100))}%;"></div>
+          <span class="bar-label">${day.label}</span>
+        </div>
+      `).join('');
+
+      const listEl = document.getElementById('workoutList');
+      listEl.innerHTML = state.workouts.length ? state.workouts.map(w => {
+        const pace = (w.type === 'Running' && w.distance > 0) ? ` • Pace ${(w.duration / w.distance).toFixed(2)} min/km` : '';
+        return `
+          <div class="list-row">
+            <div>
+              <div style="font-weight:700; font-size:0.88rem;">${escapeHtml(w.type)} — ${w.duration} menit ${w.distance > 0 ? `(${w.distance} km)` : ''} ${w.reps > 0 ? `(${w.reps} rep)` : ''}</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">${formatDateID(w.date)}${pace}</div>
+              ${w.notes ? `<div style="font-size:0.78rem; color:var(--text-secondary); margin-top:3px;">${escapeHtml(w.notes)}</div>` : ''}
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="deleteWorkout(${w.id})">Hapus</button>
+          </div>
+        `;
+      }).join('') : '<div class="empty-state">Belum ada aktivitas olahraga tercatat.</div>';
+    }
+
+    function addTransaction() {
+      const type = document.getElementById('finType').value;
+      const category = document.getElementById('finCategory').value;
+      const amount = Number(document.getElementById('finAmount').value || 0);
+      const date = document.getElementById('finDate').value || todayISO();
+      const note = document.getElementById('finNote').value.trim();
+
+      if (amount <= 0) return showToast('Nominal transaksi harus lebih dari 0');
+
+      state.finance.transactions.unshift({ id: Date.now(), type, category, amount, date, note });
+      document.getElementById('finAmount').value = '';
+      document.getElementById('finNote').value = '';
+      saveState('Transaksi keuangan tersimpan');
+    }
+
+    function deleteTransaction(id) {
+      state.finance.transactions = state.finance.transactions.filter(t => t.id !== id);
+      saveState('Transaksi dihapus');
+    }
+
+    function updateFinanceTargets() {
+      state.finance.monthlyBudget = Number(document.getElementById('monthlyBudgetInput').value || 0);
+      state.finance.savingsTarget = Number(document.getElementById('savingsTargetInput').value || 0);
+      saveState('Target keuangan diperbarui');
+    }
+
+    function renderFinance() {
+      const txs = state.finance.transactions;
+      const income = txs.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
+      const expense = txs.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+      const savings = txs.filter(t => t.type === 'savings').reduce((a, b) => a + b.amount, 0);
+      const balance = income - expense - savings;
+
+      document.getElementById('finBalance').textContent = formatRp(balance);
+      document.getElementById('finIncome').textContent = formatRp(income);
+      document.getElementById('finExpense').textContent = formatRp(expense);
+      document.getElementById('finSavings').textContent = formatRp(savings);
+
+      document.getElementById('monthlyBudgetInput').value = state.finance.monthlyBudget;
+      document.getElementById('savingsTargetInput').value = state.finance.savingsTarget;
+
+      const budgetPct = state.finance.monthlyBudget > 0 ? Math.min(100, Math.round((expense / state.finance.monthlyBudget) * 100)) : 0;
+      const savPct = state.finance.savingsTarget > 0 ? Math.min(100, Math.round((savings / state.finance.savingsTarget) * 100)) : 0;
+
+      document.getElementById('budgetPctText').textContent = `${budgetPct}% (${formatRp(expense)} / ${formatRp(state.finance.monthlyBudget)})`;
+      document.getElementById('budgetProgressBar').style.width = `${budgetPct}%`;
+      document.getElementById('budgetProgressBar').style.background = budgetPct > 85 ? 'var(--danger)' : 'var(--accent)';
+
+      document.getElementById('savingsPctText').textContent = `${savPct}% (${formatRp(savings)} / ${formatRp(state.finance.savingsTarget)})`;
+      document.getElementById('savingsProgressBar').style.width = `${savPct}%`;
+
+      const byCat = {};
+      txs.filter(t => t.type === 'expense').forEach(t => {
+        byCat[t.category] = (byCat[t.category] || 0) + t.amount;
+      });
+      const catEntries = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+      document.getElementById('expenseBreakdown').innerHTML = catEntries.length ? catEntries.map(([cat, val]) => `
+        <div style="display:flex; justify-content:space-between; font-size:0.79rem; padding:4px 0; border-bottom:1px solid var(--border);">
+          <span>${escapeHtml(cat)}</span>
+          <span style="font-weight:700;">${formatRp(val)}</span>
+        </div>
+      `).join('') : '<div style="font-size:0.78rem; color:var(--text-muted);">Belum ada rincian pengeluaran.</div>';
+
+      document.getElementById('transactionList').innerHTML = txs.length ? txs.map(t => {
+        const badgeCls = t.type === 'income' ? 'badge-green' : (t.type === 'savings' ? 'badge-blue' : 'badge-red');
+        const label = t.type === 'income' ? 'Pemasukan' : (t.type === 'savings' ? 'Tabungan' : 'Pengeluaran');
+        return `
+          <div class="list-row">
+            <div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="badge ${badgeCls}">${label}</span>
+                <span style="font-weight:700; font-size:0.86rem;">${escapeHtml(t.category)}</span>
+                <span style="font-size:0.73rem; color:var(--text-muted);">• ${formatDateID(t.date)}</span>
+              </div>
+              <div style="font-size:0.79rem; color:var(--text-secondary); margin-top:3px;">${escapeHtml(t.note || '-')}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-weight:800; font-size:0.9rem;">${formatRp(t.amount)}</span>
+              <button class="btn btn-danger btn-sm" onclick="deleteTransaction(${t.id})">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="empty-state">Belum ada riwayat transaksi.</div>';
+    }
+
+    function addGoal() {
+      const title = document.getElementById('goalTitle').value.trim();
+      const horizon = document.getElementById('goalHorizon').value;
+      const category = document.getElementById('goalCategory').value;
+      const deadline = document.getElementById('goalDeadline').value || todayISO();
+      const progress = Math.min(100, Math.max(0, Number(document.getElementById('goalProgress').value || 0)));
+      const reason = document.getElementById('goalReason').value.trim();
+      const stepsRaw = document.getElementById('goalSteps').value.trim();
+      const steps = stepsRaw ? stepsRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+
+      if (!title) return showToast('Nama target wajib diisi');
+      state.goals.unshift({ id: Date.now(), title, horizon, category, deadline, progress, reason, steps });
+      document.getElementById('goalTitle').value = '';
+      document.getElementById('goalReason').value = '';
+      document.getElementById('goalSteps').value = '';
+      saveState('Target masa depan tersimpan');
+    }
+
+    function setGoalFilter(filter, btn) {
+      goalFilter = filter;
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGoals();
+    }
+
+    function updateGoalProgress(id, val) {
+      const g = state.goals.find(item => item.id === id);
+      if (g) {
+        g.progress = Number(val);
+        saveState('Progress target diperbarui');
+      }
+    }
+
+    function deleteGoal(id) {
+      state.goals = state.goals.filter(g => g.id !== id);
+      saveState('Target dihapus');
+    }
+
+    function renderGoals() {
+      const filtered = state.goals.filter(g => goalFilter === 'ALL' || g.horizon === goalFilter);
+      const el = document.getElementById('goalsList');
+      el.innerHTML = filtered.length ? filtered.map(g => `
+        <div class="list-row" style="flex-direction:column;">
+          <div style="display:flex; justify-content:space-between; width:100%; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="badge badge-blue">${escapeHtml(g.horizon)}</span>
+              <span class="badge badge-purple">${escapeHtml(g.category)}</span>
+            </div>
+            <span style="font-size:0.73rem; color:var(--text-muted);">Deadline: ${formatDateID(g.deadline)}</span>
+          </div>
+          <div style="font-weight:700; font-size:0.93rem;">${escapeHtml(g.title)}</div>
+          ${g.reason ? `<div style="font-size:0.78rem; color:var(--text-secondary);">Alasan: ${escapeHtml(g.reason)}</div>` : ''}
+          ${g.steps && g.steps.length ? `<div style="font-size:0.76rem; color:var(--text-muted);">Langkah: ${g.steps.map(escapeHtml).join(' • ')}</div>` : ''}
+          <div style="width:100%; margin-top:4px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.76rem; margin-bottom:4px;">
+              <span>Progress Pencapaian</span>
+              <span style="font-weight:700;">${g.progress}%</span>
+            </div>
+            <input type="range" min="0" max="100" value="${g.progress}" onchange="updateGoalProgress(${g.id}, this.value)" style="padding:0;" />
+          </div>
+          <div style="display:flex; justify-content:flex-end; width:100%;">
+            <button class="btn btn-danger btn-sm" onclick="deleteGoal(${g.id})">Hapus Target</button>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state">Belum ada target pada kategori ini.</div>';
+    }
+
+    function addKnowledge() {
+      const title = document.getElementById('knowTitle').value.trim();
+      const category = document.getElementById('knowCategory').value;
+      const content = document.getElementById('knowContent').value.trim();
+      if (!title || !content) return showToast('Judul dan rangkuman wajib diisi');
+
+      state.knowledge.unshift({ id: Date.now(), title, category, date: todayISO(), content });
+      document.getElementById('knowTitle').value = '';
+      document.getElementById('knowContent').value = '';
+      saveState('Catatan pengetahuan tersimpan');
+    }
+
+    function deleteKnowledge(id) {
+      state.knowledge = state.knowledge.filter(k => k.id !== id);
+      saveState('Catatan dihapus');
+    }
+
+    function renderKnowledge() {
+      const q = (document.getElementById('knowSearch')?.value || '').toLowerCase();
+      const cat = document.getElementById('knowFilter')?.value || 'ALL';
+      const filtered = state.knowledge.filter(k => {
+        const matchQ = k.title.toLowerCase().includes(q) || k.content.toLowerCase().includes(q);
+        const matchCat = cat === 'ALL' || k.category === cat;
+        return matchQ && matchCat;
+      });
+      document.getElementById('knowledgeList').innerHTML = filtered.length ? filtered.map(k => `
+        <div class="list-row" style="flex-direction:column;">
+          <div style="display:flex; justify-content:space-between; width:100%;">
+            <span class="badge badge-green">${escapeHtml(k.category)}</span>
+            <span style="font-size:0.73rem; color:var(--text-muted);">${formatDateID(k.date)}</span>
+          </div>
+          <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(k.title)}</div>
+          <p style="font-size:0.8rem; color:var(--text-secondary); white-space:pre-wrap;">${escapeHtml(k.content)}</p>
+          <div><button class="btn btn-danger btn-sm" onclick="deleteKnowledge(${k.id})">Hapus</button></div>
+        </div>
+      `).join('') : '<div class="empty-state">Belum ada catatan ilmu tersimpan.</div>';
+    }
+
+    function saveWeeklyReview() {
+      const best = document.getElementById('revBest').value.trim();
+      const missed = document.getElementById('revMissed').value.trim();
+      const habit = document.getElementById('revHabit').value.trim();
+      const timeWaster = document.getElementById('revTimeWaster').value.trim();
+      const nextWeek = document.getElementById('revNextWeek').value.trim();
+      if (!best && !nextWeek) return showToast('Isi minimal pencapaian dan fokus minggu depan');
+
+      state.reviews.unshift({ id: Date.now(), date: todayISO(), best, missed, habit, timeWaster, nextWeek });
+      ['revBest', 'revMissed', 'revHabit', 'revTimeWaster', 'revNextWeek'].forEach(id => document.getElementById(id).value = '');
+      saveState('Evaluasi mingguan tersimpan!');
+    }
+
+    function renderReview() {
+      const doneTasks = state.tasks.filter(t => t.status === 'Selesai').length;
+      const totalWorkouts = state.workouts.length;
+      const totalJournals = state.journals.length;
+      const totalKnowledge = state.knowledge.length;
+
+      document.getElementById('weeklyStatsGrid').innerHTML = `
+        <div class="card"><div class="stat-label">Tugas Selesai</div><div class="stat-value">${doneTasks}</div></div>
+        <div class="card"><div class="stat-label">Sesi Olahraga</div><div class="stat-value">${totalWorkouts}</div></div>
+        <div class="card"><div class="stat-label">Jurnal Ditulis</div><div class="stat-value">${totalJournals}</div></div>
+        <div class="card"><div class="stat-label">Catatan Ilmu</div><div class="stat-value">${totalKnowledge}</div></div>
+      `;
+
+      const badges = [];
+      if (doneTasks >= 1) badges.push('First Task Completed');
+      if (totalWorkouts >= 1) badges.push('Active Athlete');
+      if (state.habits.some(h => calcStreak(h) >= 3)) badges.push('3-Day Habit Streak');
+      if (state.goals.some(g => g.progress >= 100)) badges.push('Goal Achiever');
+      if (state.reviews.length >= 1) badges.push('Self-Reflector');
+
+      document.getElementById('achievementsBox').innerHTML = badges.length
+        ? badges.map(b => `<span class="badge badge-green" style="padding:6px 12px;">★ ${b}</span>`).join('')
+        : '<span style="font-size:0.78rem; color:var(--text-muted);">Selesaikan tugas, kebiasaan, dan evaluasi untuk membuka lencana.</span>';
+
+      document.getElementById('reviewHistoryList').innerHTML = state.reviews.length ? state.reviews.map(r => `
+        <div class="list-row" style="flex-direction:column;">
+          <span class="badge badge-blue">Evaluasi • ${formatDateID(r.date)}</span>
+          <div style="font-size:0.8rem;"><strong>Pencapaian:</strong> ${escapeHtml(r.best || '-')}</div>
+          <div style="font-size:0.8rem;"><strong>Evaluasi Kendala:</strong> ${escapeHtml(r.missed || '-')}</div>
+          <div style="font-size:0.8rem;"><strong>Target Minggu Depan:</strong> ${escapeHtml(r.nextWeek || '-')}</div>
+        </div>
+      `).join('') : '<div class="empty-state">Belum ada riwayat evaluasi mingguan.</div>';
+    }
+
+    function saveSettings() {
+      const name = document.getElementById('settingUserName').value.trim();
+      const theme = document.getElementById('settingTheme').value;
+      if (name) state.settings.userName = name;
+      state.settings.theme = theme;
+      applyTheme();
+      saveState('Pengaturan profil tersimpan');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MY_LIFE_OS_Backup_${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File backup JSON berhasil diunduh');
+    }
+
+    function exportCSV() {
+      let csv = 'Tipe,Judul/Kategori,Detail/Nominal,Tanggal,Status\n';
+      state.tasks.forEach(t => {
+        csv += `Tugas,"${t.title.replace(/"/g, '""')}",${t.category},${t.deadline},${t.status}\n`;
+      });
+      state.finance.transactions.forEach(f => {
+        csv += `Keuangan,"${f.category}",${f.amount},${f.date},${f.type}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MY_LIFE_OS_Data_${todayISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File CSV berhasil diunduh');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          state = Object.assign(defaultState(), parsed);
+          applyTheme();
+          saveState('Data backup berhasil dipulihkan!');
+        } catch (err) {
+          showToast('File JSON tidak valid');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      if (confirm('Yakin ingin menghapus seluruh data dan mengembalikan ke pengaturan awal?')) {
+        state = defaultState();
+        applyTheme();
+        saveState('Seluruh data berhasil direset');
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderJournals();
+      renderTasks();
+      renderHabits();
+      renderFitness();
+      renderFinance();
+      renderGoals();
+      renderKnowledge();
+      renderReview();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initNav();
+      applyTheme();
+      updateClock();
+      setInterval(updateClock, 1000);
+      renderAll();
+    });
+  </script>
+</body>
+</html>
